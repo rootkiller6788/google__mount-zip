@@ -55,9 +55,10 @@ class Path : public std::string_view {
   // * "foo.a b" -> no extension
   // * "foo. (1)" -> no extension
   //
-  // An extension cannot be longer than 6 bytes, including the leading dot:
+  // An extension cannot be longer than 8 bytes, including the leading dot:
   // * "foo.tool" -> ".tool"
-  // * "foo.toolong" -> no extension
+  // * "foo.toolong" -> ".toolong"
+  // * "foo.toolongs" -> no extension
   size_type FinalExtensionPosition() const;
 
   // Same as FinalExtensionPosition, but also takes in account some double
